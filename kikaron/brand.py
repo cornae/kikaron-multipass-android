@@ -94,9 +94,11 @@ def brand_identity():
         target.write_text('<resources><string name="launcher_name">' + label + '</string></resources>\n', encoding='utf-8')
     manifest = ROOT / 'app/src/main/AndroidManifest.xml'
     text = manifest.read_text(encoding='utf-8')
-    text = text.replace('android:label="@string/launcher_name"', 'android:label="@string/app_name"')
-    if 'android:name=".MainActivity"\n            android:label="@string/launcher_name"' not in text:
-        text = text.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:label="@string/launcher_name"', 1)
+    def launcher_label(match):
+        activity = re.sub(r'\s+android:label="[^"]*"', '', match.group(0))
+        return activity.replace('android:name=".MainActivity"',
+                                'android:name=".MainActivity"\n            android:label="@string/launcher_name"', 1)
+    text = re.sub(r'<activity\b[^>]*android:name="\.MainActivity"[^>]*>', launcher_label, text, count=1)
     manifest.write_text(text, encoding='utf-8')
 
 
