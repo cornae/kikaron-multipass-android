@@ -28,7 +28,7 @@
     <permission
         android:name="${applicationId}.permission.AUTHENTICATOR_BRIDGE_SERVICE"
         android:knownCerts="@array/known_authenticator_app_certs"
-        android:label="Multipass Bridge"
+        android:label="Kikaron Pass Bridge"
         android:protectionLevel="signature|knownSigner"
         tools:targetApi="s" />
 
@@ -50,6 +50,8 @@
         tools:targetApi="36">
         <activity
             android:name=".MainActivity"
+            android:label="@string/launcher_name"
+            android:label="@string/app_name"
             android:configChanges="uiMode"
             android:exported="true"
             android:launchMode="@integer/launchModeAPIlevel"

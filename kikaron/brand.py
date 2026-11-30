@@ -47,8 +47,9 @@ ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
 
 APP_ID = 'com.kikaron.multipass'
-STORE_NAME = 'Kikaron Multipass'
-PRODUCT = 'Multipass'
+STORE_NAME = 'Kikaron Pass'
+PRODUCT = 'Passess'
+PRODUCT_NAMES = {'en': 'Passess', 'nl': 'Passen', 'de': 'Pässe', 'fr': 'Pass', 'es': 'Pases', 'it': 'Pass', 'pt': 'Passes', 'da': 'Pas', 'no': 'Pass', 'nb': 'Pass', 'sv': 'Pass', 'fi': 'Passit', 'is': 'Passar', 'cs': 'Průkazy', 'sk': 'Preukazy', 'pl': 'Przepustki', 'ru': 'Пропуска', 'uk': 'Перепустки', 'bg': 'Пропуски', 'sr': 'Пропуснице', 'hr': 'Propusnice', 'sl': 'Prepustnice', 'hu': 'Belépők', 'ro': 'Permise', 'el': 'Πάσα', 'et': 'Pääsmed', 'lt': 'Leidimai', 'lv': 'Caurlaides', 'he': 'מעברים', 'iw': 'מעברים', 'ga': 'Pasanna', 'cy': 'Tocynnau', 'mt': 'Passijiet', 'sq': 'Leje', 'ar': 'تصاريح', 'tr': 'Geçişler'}
 SERVER = 'https://multipass.kikaron.com'
 
 
@@ -83,7 +84,20 @@ def brand_identity():
         if new == text and name not in text:
             fail('app_name not found in ' + path)
         (ROOT / path).write_text(new, encoding='utf-8')
-    edit('app/src/main/AndroidManifest.xml', 'android:label="Bitwarden Bridge"', 'android:label="%s Bridge"' % PRODUCT)
+    edit('app/src/main/AndroidManifest.xml', 'android:label="Bitwarden Bridge"', 'android:label="Kikaron Pass Bridge"')
+
+    # Launcher names are localizable independently of the store's full name.
+    for lang, label in PRODUCT_NAMES.items():
+        folder = 'values' if lang == 'en' else 'values-' + lang
+        target = ROOT / 'app/src/main/res' / folder / 'strings_pass_name.xml'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text('<resources><string name="launcher_name">' + label + '</string></resources>\n', encoding='utf-8')
+    manifest = ROOT / 'app/src/main/AndroidManifest.xml'
+    text = manifest.read_text(encoding='utf-8')
+    text = text.replace('android:label="@string/launcher_name"', 'android:label="@string/app_name"')
+    if 'android:name=".MainActivity"\n            android:label="@string/launcher_name"' not in text:
+        text = text.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:label="@string/launcher_name"', 1)
+    manifest.write_text(text, encoding='utf-8')
 
 
 # ---- strings --------------------------------------------------------------------------
@@ -131,15 +145,17 @@ def brand_strings():
         def value(m):
             if re.search(r'name="(%s)"' % '|'.join(KEEP_BITWARDEN), m.group(1)):
                 return m.group(0)
-            body = WORD.sub(PRODUCT, m.group(3))
+            product = PRODUCT_NAMES.get(path.parent.name.removeprefix("values-").split("-")[0], PRODUCT)
+            body = WORD.sub(product, m.group(3))
+            body = re.sub(r"(?<![/.@\w])Multipass(?!\w)", product, body)
             if nl:
-                body = NL.sub('Multipass-wachtwoord', body)
+                body = NL.sub('Passen-wachtwoord', body)
             return m.group(1) + body + m.group(4)
         new = VALUE.sub(value, text)
         if new != text:
             path.write_text(new, encoding='utf-8')
             changed += 1
-    if not changed and not any('Multipass' in p.read_text(encoding='utf-8')
+    if not changed and not any(PRODUCT in p.read_text(encoding='utf-8')
                                for p in ROOT.glob('ui/src/main/res/values/strings.xml')):
         fail('no strings were branded')
     return changed

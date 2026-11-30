@@ -218,7 +218,7 @@ fun VaultUnlockScreen(
             },
         topBar = {
             BitwardenTopAppBar(
-                title = "Multipass",
+                title = stringResource(id = BitwardenString.kikaron_product_name),
                 scrollBehavior = scrollBehavior,
                 navigationIcon = null,
                 // KIKARON: no account switcher, no menu

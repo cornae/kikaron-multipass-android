@@ -3,9 +3,9 @@
 <resources>
     <string name="kikaron_unlock_fingerprint_message">Ontgrendel uw kluis met uw vingerafdruk.</string>
     <string name="kikaron_unlock_fingerprint_button">Ontgrendel met vingerafdruk</string>
-    <string name="kikaron_use_password">Toch uw Multipass-wachtwoord of herstelcode gebruiken</string>
+    <string name="kikaron_use_password">Toch uw Passen-wachtwoord of herstelcode gebruiken</string>
     <string name="kikaron_approval_title">Goedkeuren op een ander apparaat</string>
-    <string name="kikaron_approval_message">Open Multipass in de Kikaron-app, of op een ander apparaat waar uw kluis open is, en keur dit verzoek goed. Controleer dat de woordgroep daar dezelfde is als deze:</string>
+    <string name="kikaron_approval_message">Open Passen in de Kikaron-app, of op een ander apparaat waar uw kluis open is, en keur dit verzoek goed. Controleer dat de woordgroep daar dezelfde is als deze:</string>
     <string name="kikaron_approval_waiting">Wachten op goedkeuring…</string>
     <string name="kikaron_approval_opening">Uw kluis wordt geopend…</string>
     <string name="kikaron_approval_declined">Het verzoek is afgewezen.</string>

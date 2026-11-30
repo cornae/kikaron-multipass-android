@@ -1,6 +1,6 @@
 """Fingerprint unlock after the one Kikaron sign-in (run by brand.py).
 
-"The Multipass app needs a Kikaron login, which you should only have to do once. After
+"The Passess app needs a Kikaron login, which you should only have to do once. After
 that, a fingerprint should be enough to unlock the vault." (Daniel, 2026-11-10)
 
   enrol     an unlock without a fingerprint, while fingerprint unlock is off or no longer
@@ -12,7 +12,7 @@ that, a fingerprint should be enough to unlock the vault." (Daniel, 2026-11-10)
             vault locked (the password field) instead of logging out
   approval  while there is no working fingerprint key (a fresh install after the Kikaron
             sign-in), the vault is opened by "Log in with device" from another device whose
-            vault is open, then one fingerprint; the Multipass password (or the recovery
+            vault is open, then one fingerprint; the Passess password (or the recovery
             code) only behind a small link - kikaron-app-android docs/multipass-one-login.md
   lock      the session timeout locks, never logs out, whenever the vault can be unlocked
             again; switching fingerprint unlock on turns an old "log out" into "lock"
@@ -29,12 +29,12 @@ FINGERPRINT_KT = 'app/src/main/kotlin/com/x8bit/bitwarden/ui/auth/feature/vaultu
 STRINGS = {
     'values': {
         'kikaron_fingerprint_title': 'Unlock with your fingerprint from now on',
-        'kikaron_fingerprint_description': 'Then you no longer need to enter your Multipass password.',
+        'kikaron_fingerprint_description': 'Then you no longer need to enter your Passess password.',
         'kikaron_fingerprint_not_now': 'Not now',
     },
     'values-nl-rNL': {
         'kikaron_fingerprint_title': 'Ontgrendel voortaan met uw vingerafdruk',
-        'kikaron_fingerprint_description': 'Dan hoeft u uw Multipass-wachtwoord niet meer in te voeren.',
+        'kikaron_fingerprint_description': 'Dan hoeft u uw Passen-wachtwoord niet meer in te voeren.',
         'kikaron_fingerprint_not_now': 'Niet nu',
     },
 }
@@ -141,7 +141,7 @@ UNLOCK_NEW = """        // KIKARON: while fingerprint unlock is off, one fingerp
     private var kikaronFingerprintUserId: String? = null
 
     /**
-     * Asks for one fingerprint before a Multipass-password unlock when fingerprint unlock is
+     * Asks for one fingerprint before a Passen-password unlock when fingerprint unlock is
      * off, or on but no longer valid. Returns whether it asked: the unlock then follows in
      * [handleKikaronFingerprintResult].
      */
@@ -325,7 +325,7 @@ DEFAULTS_OLD = """                vaultTimeoutAction = if (!hasMasterPassword) {
                     VaultTimeoutAction.LOCK
                 },"""
 DEFAULTS_NEW = """                // KIKARON: lock, never log out, whenever the vault can be opened again (a
-                // Multipass password, a PIN or a fingerprint): the Kikaron sign-in is done once
+                // Passen password, a PIN or a fingerprint): the Kikaron sign-in is done once
                 vaultTimeoutAction = if (!hasMasterPassword && !hasPin && !hasBiometrics) {
                     VaultTimeoutAction.LOGOUT
                 } else {
@@ -365,9 +365,9 @@ APPROVAL_STRINGS = {
     'values': {
         'kikaron_unlock_fingerprint_message': 'Unlock your vault with your fingerprint.',
         'kikaron_unlock_fingerprint_button': 'Unlock with fingerprint',
-        'kikaron_use_password': 'Use your Multipass password or recovery code instead',
+        'kikaron_use_password': 'Use your Passess password or recovery code instead',
         'kikaron_approval_title': 'Approve on another device',
-        'kikaron_approval_message': 'Open Multipass in the Kikaron app, or on another device where your vault is open, and approve this request. Check that the phrase there is the same as this one:',
+        'kikaron_approval_message': 'Open Passess in the Kikaron app, or on another device where your vault is open, and approve this request. Check that the phrase there is the same as this one:',
         'kikaron_approval_waiting': 'Waiting for approval…',
         'kikaron_approval_opening': 'Opening your vault…',
         'kikaron_approval_declined': 'The request was declined.',
@@ -379,9 +379,9 @@ APPROVAL_STRINGS = {
     'values-nl-rNL': {
         'kikaron_unlock_fingerprint_message': 'Ontgrendel uw kluis met uw vingerafdruk.',
         'kikaron_unlock_fingerprint_button': 'Ontgrendel met vingerafdruk',
-        'kikaron_use_password': 'Toch uw Multipass-wachtwoord of herstelcode gebruiken',
+        'kikaron_use_password': 'Toch uw Passen-wachtwoord of herstelcode gebruiken',
         'kikaron_approval_title': 'Goedkeuren op een ander apparaat',
-        'kikaron_approval_message': 'Open Multipass in de Kikaron-app, of op een ander apparaat waar uw kluis open is, en keur dit verzoek goed. Controleer dat de woordgroep daar dezelfde is als deze:',
+        'kikaron_approval_message': 'Open Passen in de Kikaron-app, of op een ander apparaat waar uw kluis open is, en keur dit verzoek goed. Controleer dat de woordgroep daar dezelfde is als deze:',
         'kikaron_approval_waiting': 'Wachten op goedkeuring…',
         'kikaron_approval_opening': 'Uw kluis wordt geopend…',
         'kikaron_approval_declined': 'Het verzoek is afgewezen.',
@@ -401,7 +401,7 @@ MODES_NEW = """                .verticalScroll(rememberScrollState()),
         ) {
             Spacer(modifier = Modifier.height(12.dp))
             // KIKARON: after the one Kikaron sign-in a fingerprint - or, while there is no
-            // working fingerprint key yet, approval from another device; the Multipass
+            // working fingerprint key yet, approval from another device; the Passen
             // password only behind a small link (KikaronDeviceApproval.kt)
             var kikaronUsePassword by rememberSaveable { mutableStateOf(false) }
             val kikaronMode = kikaronUnlockMode(

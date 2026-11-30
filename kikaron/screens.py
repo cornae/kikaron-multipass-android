@@ -1,6 +1,6 @@
-"""The start screen and the unlock screen of Kikaron Multipass (run by brand.py).
+"""The start screen and the unlock screen of Kikaron Pass (run by brand.py).
 
-As on iOS and in Kikaron's web app: the app opens on one screen with the Multipass
+As on iOS and in Kikaron's web app: the app opens on one screen with the Passess
 mark and "Log in with Kikaron" (and starts that by itself on a first launch);
 after the sign-in, the unlock screen is plain - a title, one line, the password
 field, one button. The start screen is ours (kikaron/android/); the unlock screen
@@ -16,23 +16,23 @@ LANDING_KT = 'app/src/main/kotlin/com/x8bit/bitwarden/ui/auth/feature/landing/Ki
 
 STRINGS = {
     'values': {
-        'kikaron_product_name': 'Multipass',
+        'kikaron_product_name': 'Passess',
         'kikaron_sign_in': 'Log in with Kikaron',
-        'kikaron_sign_in_email': 'Log in with e-mail and Multipass password',
+        'kikaron_sign_in_email': 'Log in with e-mail and Passess password',
     },
     'values-nl-rNL': {
-        'kikaron_product_name': 'Multipass',
+        'kikaron_product_name': 'Passen',
         'kikaron_sign_in': 'Log in met Kikaron',
-        'kikaron_sign_in_email': 'Log in met e-mail en Multipass-wachtwoord',
+        'kikaron_sign_in_email': 'Log in met e-mail en Passen-wachtwoord',
     },
 }
 # upstream strings that say something else on our plain screens
 OVERRIDES = {
     'values': {
-        'vault_locked_master_password': 'Enter your Multipass password or recovery code to open your vault.',
+        'vault_locked_master_password': 'Enter your Passess password or recovery code to open your vault.',
     },
     'values-nl-rNL': {
-        'vault_locked_master_password': 'Voer uw Multipass-wachtwoord of herstelcode in om uw kluis te openen.',
+        'vault_locked_master_password': 'Voer uw Passen-wachtwoord of herstelcode in om uw kluis te openen.',
         'unlock': 'Ontgrendel',
     },
 }
@@ -158,7 +158,7 @@ def brand_screens(root, here, edit, fail):
         path.write_text(text, encoding='utf-8')
     edit(LANDING_NAV, LANDING_OLD, LANDING_NEW)
     edit(AUTH_NAV, AUTH_OLD, AUTH_NEW)
-    edit(UNLOCK, 'title = state.vaultUnlockType.unlockScreenTitle(),', 'title = "Multipass",')
+    edit(UNLOCK, 'title = state.vaultUnlockType.unlockScreenTitle(),', 'title = stringResource(id = BitwardenString.kikaron_product_name),')
     edit(UNLOCK, ACTIONS_OLD, ACTIONS_NEW)
     edit(UNLOCK, FOOTER_OLD, FOOTER_NEW)
     edit(UNLOCK, END_OLD, END_NEW)
@@ -235,7 +235,7 @@ ABOUT_NEW = ('copyrightInfo = (\n'
              '                "© Bitwarden Inc. 2015-${Year.now(clock).value}\\n" +\n'
              '                    // KIKARON: the GPL-3.0 notices of this modified version, in the\n'
              '                    // wording Bitwarden\'s trademark guidelines give for it\n'
-             '                    "Kikaron Multipass was developed using Bitwarden® open source " +\n'
+             '                    "Kikaron Pass was developed using Bitwarden® open source " +\n'
              '                    "software. Not affiliated with or endorsed by Bitwarden, Inc.\\n" +\n'
              '                    "Modified by Cornae (2026). GPL-3.0, without any warranty.\\n" +\n'
              '                    "Source: %s"\n'
@@ -248,7 +248,7 @@ def brand_notices(root, here, edit, fail):
 
 # ---- About: nothing of Bitwarden's presented as ours --------------------------------
 # Upstream's About screen links to Bitwarden's help centre, Bitwarden's privacy policy
-# and bitwarden.com's page on organisations. Under the name Multipass those would
+# and bitwarden.com's page on organisations. Under the name Passen those would
 # present Bitwarden's documents - its privacy policy above all - as this app's.
 # They go; the web vault (ours), the version and the notices stay.
 ABOUT_SCREEN = 'app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/about/AboutScreen.kt'
@@ -324,8 +324,8 @@ def brand_about(root, here, edit, fail):
 
 
 # ---- the phone's password manager ------------------------------------------------------
-# "Multipass als wachtwoordbeheerder van uw telefoon gebruiken?" (Daniel, 2026-11-09).
-# After the first unlock the vault offers to make Multipass the phone's autofill service
+# "Passen als wachtwoordbeheerder van uw telefoon gebruiken?" (Daniel, 2026-11-09).
+# After the first unlock the vault offers to make Passen the phone's autofill service
 # (the system's one-tap dialog) and, on Android 14+, its passkey provider; Settings keeps
 # a "Standaard wachtwoordbeheerder" row with the state and the same steps. The code is
 # ours (kikaron/android/KikaronDefaultManager.kt); the vault and settings screens each
@@ -338,18 +338,18 @@ SETTINGS_SCREEN = 'app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/s
 DEFAULT_MANAGER_STRINGS = {
     'values': {
         'kikaron_default_manager_title': 'Default password manager',
-        'kikaron_default_manager_ask': "Use Multipass as your phone\\'s password manager?",
-        'kikaron_default_manager_why': 'Multipass then fills in your passwords and passkeys in every app.',
-        'kikaron_default_manager_why_passwords': 'Multipass then fills in your passwords in every app.',
+        'kikaron_default_manager_ask': "Use Passess as your phone\\'s password manager?",
+        'kikaron_default_manager_why': 'Passess then fills in your passwords and passkeys in every app.',
+        'kikaron_default_manager_why_passwords': 'Passess then fills in your passwords in every app.',
         'kikaron_default_manager_set_up': 'Set up',
         'kikaron_default_manager_later': 'Later',
         'kikaron_default_manager_passkey_title': 'One more step: passkeys',
-        'kikaron_default_manager_passkey_hint': 'Turn on Multipass under Passwords and passkeys.',
+        'kikaron_default_manager_passkey_hint': 'Turn on Passess under Passwords and passkeys.',
         'kikaron_default_manager_passkey_back': 'Then go back to continue here.',
         'kikaron_default_manager_open_settings': 'Open settings',
         'kikaron_default_manager_skip': 'Skip',
         'kikaron_default_manager_done_title': 'Done',
-        'kikaron_default_manager_done': "Multipass is now your phone\\'s password manager.",
+        'kikaron_default_manager_done': "Passess is now your phone\\'s password manager.",
         'kikaron_default_manager_not_yet_title': 'Not quite yet',
         'kikaron_default_manager_autofill': 'Filling in passwords',
         'kikaron_default_manager_passkeys': 'Passkeys',
@@ -361,18 +361,18 @@ DEFAULT_MANAGER_STRINGS = {
     },
     'values-nl-rNL': {
         'kikaron_default_manager_title': 'Standaard wachtwoordbeheerder',
-        'kikaron_default_manager_ask': 'Multipass als wachtwoordbeheerder van uw telefoon gebruiken?',
-        'kikaron_default_manager_why': 'Dan vult Multipass uw wachtwoorden en passkeys in, in elke app.',
-        'kikaron_default_manager_why_passwords': 'Dan vult Multipass uw wachtwoorden in, in elke app.',
+        'kikaron_default_manager_ask': 'Passen als wachtwoordbeheerder van uw telefoon gebruiken?',
+        'kikaron_default_manager_why': 'Dan vult Passen uw wachtwoorden en passkeys in, in elke app.',
+        'kikaron_default_manager_why_passwords': 'Dan vult Passen uw wachtwoorden in, in elke app.',
         'kikaron_default_manager_set_up': 'Instellen',
         'kikaron_default_manager_later': 'Later',
         'kikaron_default_manager_passkey_title': 'Nog één stap: passkeys',
-        'kikaron_default_manager_passkey_hint': 'Zet Multipass aan bij Wachtwoorden en passkeys.',
+        'kikaron_default_manager_passkey_hint': 'Zet Passen aan bij Wachtwoorden en passkeys.',
         'kikaron_default_manager_passkey_back': 'Ga daarna terug om hier verder te gaan.',
         'kikaron_default_manager_open_settings': 'Instellingen openen',
         'kikaron_default_manager_skip': 'Overslaan',
         'kikaron_default_manager_done_title': 'Klaar',
-        'kikaron_default_manager_done': 'Multipass is nu de wachtwoordbeheerder van uw telefoon.',
+        'kikaron_default_manager_done': 'Passen is nu de wachtwoordbeheerder van uw telefoon.',
         'kikaron_default_manager_not_yet_title': 'Nog niet helemaal',
         'kikaron_default_manager_autofill': 'Wachtwoorden invullen',
         'kikaron_default_manager_passkeys': 'Passkeys',
