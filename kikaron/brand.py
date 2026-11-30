@@ -92,6 +92,9 @@ def brand_identity():
         target = ROOT / 'app/src/main/res' / folder / 'strings_pass_name.xml'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text('<resources><string name="launcher_name">' + label + '</string></resources>\n', encoding='utf-8')
+        product = ROOT / 'ui/src/main/res' / folder / 'strings_pass_name.xml'
+        product.parent.mkdir(parents=True, exist_ok=True)
+        product.write_text('<resources><string name="kikaron_product_name">' + label + '</string></resources>\n', encoding='utf-8')
     manifest = ROOT / 'app/src/main/AndroidManifest.xml'
     text = manifest.read_text(encoding='utf-8')
     def launcher_label(match):
