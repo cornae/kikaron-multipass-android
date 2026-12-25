@@ -267,13 +267,13 @@ def brand_icon():
 
 
 def brand_icon_layers():
-    """The board's final icon (Daniel, 2026-10-25): its layers as kikaron/icon/{bg,bgnight,fg,mono}.png
+    """The board's final icon (Daniel, 2026-10-25): its layers as kikaron/icon/{bg,bgnight,fg,fgnight,mono}.png
     (1024 px, the adaptive icon's whole 108 dp), written at every density - a glass drawing on a
     gradient no vector can hold. The drawing is inset 7.8 % on each side, inside the safe area with room
     to spare like every Kikaron app's (it reaches 28 of the 33 dp every mask shape keeps)."""
     from PIL import Image
     src = HERE / 'icon'
-    layers = {name: Image.open(src / f'{name}.png') for name in ('bg', 'bgnight', 'fg', 'mono')}
+    layers = {name: Image.open(src / f'{name}.png') for name in ('bg', 'bgnight', 'fg', 'fgnight', 'mono')}
     res = ROOT / 'app/src/main/res'
     for d, k in {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}.items():
         side = round(108 * k)
@@ -283,6 +283,7 @@ def brand_icon_layers():
         layers['bg'].convert('RGB').resize((side, side), Image.LANCZOS).save(day / 'ic_launcher_background_kk.png')
         layers['bgnight'].convert('RGB').resize((side, side), Image.LANCZOS).save(night / 'ic_launcher_background_kk.png')
         layers['fg'].convert('RGBA').resize((side, side), Image.LANCZOS).save(day / 'ic_launcher_foreground_kk.png')
+        layers['fgnight'].convert('RGBA').resize((side, side), Image.LANCZOS).save(night / 'ic_launcher_foreground_kk.png')
         layers['mono'].convert('RGBA').resize((side, side), Image.LANCZOS).save(day / 'ic_launcher_monochrome_kk.png')
     xml = (
         '<?xml version="1.0" encoding="utf-8"?>\n'
